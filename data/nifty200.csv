@@ -1,0 +1,211 @@
+ticker,name
+RELIANCE.NS,Reliance Industries
+TCS.NS,Tata Consultancy Services
+HDFCBANK.NS,HDFC Bank
+ICICIBANK.NS,ICICI Bank
+INFY.NS,Infosys
+HINDUNILVR.NS,Hindustan Unilever
+ITC.NS,ITC
+SBIN.NS,State Bank of India
+BHARTIARTL.NS,Bharti Airtel
+KOTAKBANK.NS,Kotak Mahindra Bank
+LT.NS,Larsen & Toubro
+AXISBANK.NS,Axis Bank
+BAJFINANCE.NS,Bajaj Finance
+ASIANPAINT.NS,Asian Paints
+HCLTECH.NS,HCL Technologies
+MARUTI.NS,Maruti Suzuki
+SUNPHARMA.NS,Sun Pharmaceutical
+TITAN.NS,Titan Company
+WIPRO.NS,Wipro
+ULTRACEMCO.NS,UltraTech Cement
+NESTLEIND.NS,Nestle India
+ONGC.NS,Oil & Natural Gas Corp
+NTPC.NS,NTPC
+ADANIENT.NS,Adani Enterprises
+POWERGRID.NS,Power Grid Corp
+M&M.NS,Mahindra & Mahindra
+TATAMOTORS.NS,Tata Motors
+JSWSTEEL.NS,JSW Steel
+TATASTEEL.NS,Tata Steel
+ADANIPORTS.NS,Adani Ports & SEZ
+COALINDIA.NS,Coal India
+BAJAJFINSV.NS,Bajaj Finserv
+HDFCLIFE.NS,HDFC Life Insurance
+GRASIM.NS,Grasim Industries
+SBILIFE.NS,SBI Life Insurance
+BPCL.NS,Bharat Petroleum
+BRITANNIA.NS,Britannia Industries
+EICHERMOT.NS,Eicher Motors
+DIVISLAB.NS,Divi's Laboratories
+DRREDDY.NS,Dr Reddy's Laboratories
+CIPLA.NS,Cipla
+HEROMOTOCO.NS,Hero MotoCorp
+HINDALCO.NS,Hindalco Industries
+INDUSINDBK.NS,IndusInd Bank
+APOLLOHOSP.NS,Apollo Hospitals
+TATACONSUM.NS,Tata Consumer Products
+BAJAJ-AUTO.NS,Bajaj Auto
+TECHM.NS,Tech Mahindra
+DABUR.NS,Dabur India
+PIDILITIND.NS,Pidilite Industries
+GODREJCP.NS,Godrej Consumer Products
+HAVELLS.NS,Havells India
+DLF.NS,DLF
+SHREECEM.NS,Shree Cement
+VEDL.NS,Vedanta
+SIEMENS.NS,Siemens
+AMBUJACEM.NS,Ambuja Cements
+BANKBARODA.NS,Bank of Baroda
+GAIL.NS,GAIL India
+SRF.NS,SRF
+ICICIPRULI.NS,ICICI Prudential Life
+PNB.NS,Punjab National Bank
+INDIGO.NS,InterGlobe Aviation
+MARICO.NS,Marico
+LTIM.NS,LTIMindtree
+ADANIGREEN.NS,Adani Green Energy
+ADANIPOWER.NS,Adani Power
+IOC.NS,Indian Oil Corp
+BERGEPAINT.NS,Berger Paints
+COLPAL.NS,Colgate Palmolive India
+TORNTPHARM.NS,Torrent Pharmaceuticals
+NAUKRI.NS,Info Edge India
+BOSCHLTD.NS,Bosch
+PEL.NS,Piramal Enterprises
+MUTHOOTFIN.NS,Muthoot Finance
+ICICIGI.NS,ICICI Lombard General Insurance
+PGHH.NS,Procter & Gamble Hygiene
+DMART.NS,Avenue Supermarts
+TATAPOWER.NS,Tata Power
+CHOLAFIN.NS,Cholamandalam Investment
+HDFCAMC.NS,HDFC Asset Management
+BAJAJHLDNG.NS,Bajaj Holdings
+JINDALSTEL.NS,Jindal Steel & Power
+SAIL.NS,Steel Authority of India
+ZYDUSLIFE.NS,Zydus Lifesciences
+LUPIN.NS,Lupin
+AUROPHARMA.NS,Aurobindo Pharma
+INDUSTOWER.NS,Indus Towers
+NMDC.NS,NMDC
+BANDHANBNK.NS,Bandhan Bank
+ABB.NS,ABB India
+GICRE.NS,General Insurance Corp
+TVSMOTOR.NS,TVS Motor Company
+DALBHARAT.NS,Dalmia Bharat
+PAGEIND.NS,Page Industries
+BIOCON.NS,Biocon
+MRF.NS,MRF
+IRCTC.NS,Indian Railway Catering
+BEL.NS,Bharat Electronics
+HAL.NS,Hindustan Aeronautics
+CONCOR.NS,Container Corp of India
+JUBLFOOD.NS,Jubilant FoodWorks
+PIIND.NS,PI Industries
+ALKEM.NS,Alkem Laboratories
+AUBANK.NS,AU Small Finance Bank
+IDFCFIRSTB.NS,IDFC First Bank
+GMRINFRA.NS,GMR Airports Infrastructure
+ASHOKLEY.NS,Ashok Leyland
+BALKRISIND.NS,Balkrishna Industries
+MPHASIS.NS,Mphasis
+TIINDIA.NS,Tube Investments of India
+GUJGASLTD.NS,Gujarat Gas
+OBEROIRLTY.NS,Oberoi Realty
+COFORGE.NS,Coforge
+PERSISTENT.NS,Persistent Systems
+LTTS.NS,L&T Technology Services
+SUPREMEIND.NS,Supreme Industries
+HONAUT.NS,Honeywell Automation India
+3MINDIA.NS,3M India
+ASTRAL.NS,Astral
+POLYCAB.NS,Polycab India
+DEEPAKNTR.NS,Deepak Nitrite
+APLAPOLLO.NS,APL Apollo Tubes
+NYKAA.NS,FSN E-Commerce (Nykaa)
+ZOMATO.NS,Zomato
+PAYTM.NS,One97 Communications (Paytm)
+POLICYBZR.NS,PB Fintech
+DIXON.NS,Dixon Technologies
+TATAELXSI.NS,Tata Elxsi
+INDHOTEL.NS,Indian Hotels Company
+TRENT.NS,Trent
+VOLTAS.NS,Voltas
+ABCAPITAL.NS,Aditya Birla Capital
+ABFRL.NS,Aditya Birla Fashion & Retail
+BHARATFORG.NS,Bharat Forge
+CUMMINSIND.NS,Cummins India
+ESCORTS.NS,Escorts Kubota
+EXIDEIND.NS,Exide Industries
+GLAND.NS,Gland Pharma
+GLENMARK.NS,Glenmark Pharmaceuticals
+GODREJPROP.NS,Godrej Properties
+HINDPETRO.NS,Hindustan Petroleum
+IGL.NS,Indraprastha Gas
+INDIANB.NS,Indian Bank
+IPCALAB.NS,Ipca Laboratories
+JINDALSAW.NS,Jindal Saw
+JSWENERGY.NS,JSW Energy
+LICHSGFIN.NS,LIC Housing Finance
+LICI.NS,Life Insurance Corp of India
+MFSL.NS,Max Financial Services
+MAXHEALTH.NS,Max Healthcare Institute
+METROPOLIS.NS,Metropolis Healthcare
+M&MFIN.NS,Mahindra & Mahindra Financial
+NAVINFLUOR.NS,Navin Fluorine
+OFSS.NS,Oracle Financial Services
+PETRONET.NS,Petronet LNG
+PFC.NS,Power Finance Corp
+RECLTD.NS,REC
+SBICARD.NS,SBI Cards & Payment Services
+SHRIRAMFIN.NS,Shriram Finance
+SUNTV.NS,Sun TV Network
+SYNGENE.NS,Syngene International
+TATACOMM.NS,Tata Communications
+UBL.NS,United Breweries
+MCDOWELL-N.NS,United Spirits
+UPL.NS,UPL
+VBL.NS,Varun Beverages
+ZEEL.NS,Zee Entertainment
+AARTIIND.NS,Aarti Industries
+ACC.NS,ACC
+APOLLOTYRE.NS,Apollo Tyres
+BANKINDIA.NS,Bank of India
+CANBK.NS,Canara Bank
+CASTROLIND.NS,Castrol India
+CROMPTON.NS,Crompton Greaves Consumer
+CGPOWER.NS,CG Power & Industrial
+COROMANDEL.NS,Coromandel International
+CONCORDBIO.NS,Concord Biotech
+EMAMILTD.NS,Emami
+FEDERALBNK.NS,Federal Bank
+FORTIS.NS,Fortis Healthcare
+GODREJIND.NS,Godrej Industries
+GRINDWELL.NS,Grindwell Norton
+HINDCOPPER.NS,Hindustan Copper
+HSCL.NS,Himadri Speciality Chemical
+IDBI.NS,IDBI Bank
+INDIAMART.NS,IndiaMART InterMESH
+IRFC.NS,Indian Railway Finance Corp
+JKCEMENT.NS,JK Cement
+KPITTECH.NS,KPIT Technologies
+LAURUSLABS.NS,Laurus Labs
+MANKIND.NS,Mankind Pharma
+MAZDOCK.NS,Mazagon Dock Shipbuilders
+NHPC.NS,NHPC
+NLCINDIA.NS,NLC India
+OIL.NS,Oil India
+PATANJALI.NS,Patanjali Foods
+PHOENIXLTD.NS,Phoenix Mills
+POONAWALLA.NS,Poonawalla Fincorp
+PRESTIGE.NS,Prestige Estates Projects
+RVNL.NS,Rail Vikas Nigam
+SJVN.NS,SJVN
+SONACOMS.NS,Sona BLW Precision Forgings
+STARHEALTH.NS,Star Health & Allied Insurance
+SUNDARMFIN.NS,Sundaram Finance
+SUZLON.NS,Suzlon Energy
+TATATECH.NS,Tata Technologies
+THERMAX.NS,Thermax
+UNIONBANK.NS,Union Bank of India
+YESBANK.NS,Yes Bank

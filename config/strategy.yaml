@@ -1,0 +1,115 @@
+# =============================================================================
+# GATE 0 — PRE-REGISTRATION (freeze this file before opening the Lockbox)
+# =============================================================================
+# This file is the single source of truth for the strategy hypothesis, the
+# parameter grid that may be searched, the cost model, the data splits, and the
+# pass/fail thresholds for every validation gate. It is SHA-256 hashed by
+# scripts/03_arena_search.py and the hash is logged into every result artifact.
+# Editing this file after the Lockbox has been opened invalidates the test.
+#
+# Pattern under test: Stage-2 "base breakout on volume expansion" (HSCL chart),
+# expressed as a SMALL pre-registered family (base-breakout / VCP / momentum).
+# =============================================================================
+
+meta:
+  name: "hscl_base_breakout"
+  version: "1.0.0"
+  cadence: "daily"
+  direction: "long_only"          # overnight shorting of NSE cash equity is restricted
+  description: >
+    Extended consolidation/base followed by a decisive breakout to new highs
+    confirmed by a volume surge, inside a Weinstein Stage-2 uptrend.
+
+# -----------------------------------------------------------------------------
+# Universe & data
+# -----------------------------------------------------------------------------
+universe:
+  list_csv: "data/nifty200.csv"   # column "ticker" holds .NS symbols
+  benchmark: "^NSEI"              # Nifty 50 index proxy for Information Ratio
+  start: "2010-01-01"
+  end: null                        # null => today
+  min_history_days: 300            # a name needs >= this many bars before it can trade
+  price_field: "adj"              # use split/bonus/dividend-adjusted OHLC
+
+# -----------------------------------------------------------------------------
+# Fixed strategy components (NOT searched — part of the hypothesis)
+# -----------------------------------------------------------------------------
+fixed:
+  trend_filter:
+    sma_fast: 50
+    sma_slow: 200                  # Close > SMA200 and SMA50 > SMA200
+  initial_stop:
+    atr_period: 22
+    atr_mult: 1.5                  # stop = max(entry - 1.5*ATR22, breakout_pivot)
+  rsi_period: 14
+  base_window: 120                 # N_base for tightness / 52wk lookback uses 252
+  vcp_quantile: 0.25               # ATR/Close must be in lower 25% of trailing 252
+  momentum_high_frac: 0.95         # Close >= 0.95 * 252d high  (V3)
+  momentum_rsi_min: 60             # RSI14 >= 60                 (V3)
+  base_tightness_max: 0.50         # (HH-LL)/LL over base_window <= 0.50  (V1)
+
+# -----------------------------------------------------------------------------
+# Pre-registered SEARCH GRID  (the ONLY knobs that may be tuned on the Arena)
+# Total trials N = |entry_variant| * |n_break| * |k_vol| * |exit_rule|
+# -----------------------------------------------------------------------------
+grid:
+  entry_variant: ["V1_base", "V2_vcp", "V3_momentum"]
+  n_break: [50, 100]               # Donchian breakout lookback
+  k_vol: [1.5, 2.0, 2.5]           # Volume_t >= k_vol * SMA50(Volume)
+  exit_rule: ["chandelier", "time_stop", "trend_exit"]
+  # exit parameters (fixed per rule)
+  exit_params:
+    chandelier: {atr_period: 22, atr_mult: 3.0}
+    time_stop:  {max_holding_days: 40}
+    trend_exit: {sma_period: 50}
+
+# -----------------------------------------------------------------------------
+# Position sizing & capacity (fixed)
+# -----------------------------------------------------------------------------
+sizing:
+  initial_capital: 10000000        # 1 crore notional
+  risk_per_trade: 0.0075           # 0.75% of equity risked to the initial stop
+  max_concurrent: 20
+  max_weight_per_name: 0.10        # 10% of equity cap per position
+  capacity_adv_frac: 0.01          # position notional <= 1% of 20d ADV (else flag)
+  adv_window: 20
+
+# -----------------------------------------------------------------------------
+# Costs — NSE DELIVERY (CNC) model, 2025-26. NOT the brief's intraday 8.3 bps.
+# All values are fractions (not %). Round-trip ~= 22-25 bps + slippage.
+# -----------------------------------------------------------------------------
+costs:
+  brokerage_per_leg: 0.0           # Zerodha delivery brokerage = 0
+  stt_buy: 0.001                   # 0.10% on buy  (delivery)
+  stt_sell: 0.001                  # 0.10% on sell (delivery)
+  exch_txn: 0.0000297              # ~0.00297% per side (NSE)
+  sebi: 0.000001                   # Rs 10 / crore per side
+  stamp_buy: 0.00015               # 0.015% buy side only
+  gst: 0.18                        # 18% on (brokerage + exch_txn + sebi)
+  slippage_per_leg: 0.0010         # 10 bps modeled slippage / spread per leg
+  stress_multiplier: 1.5           # Gate 7 stresses all variable costs by this
+
+# -----------------------------------------------------------------------------
+# Data splits  (Arena = in-sample tuning, Lockbox = sealed single-pass OOS)
+# -----------------------------------------------------------------------------
+splits:
+  arena:   {start: "2010-01-01", end: "2019-12-31"}
+  purge_days: 60                   # ~ holding horizon + max feature lookback
+  embargo_days: 5                  # >= 1 trading week
+  lockbox: {start: "2020-03-01", end: null}   # gap absorbs purge+embargo
+
+# -----------------------------------------------------------------------------
+# Validation gate thresholds  (RETAIL calibration, per the research brief)
+# -----------------------------------------------------------------------------
+gates:
+  annualization_factor: 252        # daily cadence  (sqrt scaling)
+  risk_free_annual: 0.06           # 6% -> per-day excess return baseline
+  ablation:        {n_random: 500, min_percentile: 0.95}   # beat 95% of random
+  plateau:         {perturb: 0.20, max_sharpe_drop: 0.30}
+  walkforward:     {n_folds: 5, min_wfe: 0.70}
+  pbo:             {n_groups: 10, max_pbo: 0.50}            # CSCV
+  deflated_sharpe: {confidence: 0.90}
+  harvey_liu:      {haircut_floor: 0.30}
+  bootstrap:       {n_boot: 2000, pctile: 0.05, min_sharpe: 0.20}
+  cost_stress:     {min_edge_cost_ratio: 2.0}
+  min_trl:         {confidence: 0.90}
